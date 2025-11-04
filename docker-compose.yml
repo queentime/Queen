@@ -1,0 +1,41 @@
+version: '3.8'
+services:
+25RP20279_web:
+build: .
+container_name: 25RP20279_web
+ports:
+- "8080:80"
+depends_on:
+- 25RP20279_db
+environment:
+DB_HOST: 25RP20279_db
+DB_NAME: 25rp20279_shareride_db
+DB_USER: shareride
+DB_PASS: sharerpw
+25RP20279_db:
+image: mysql:8.0
+container_name: 25RP20279_db
+restart: unless-stopped
+environment:
+MYSQL_ROOT_PASSWORD: rootpass
+MYSQL_DATABASE: 25rp20279_shareride_db
+MYSQL_USER: shareride
+MYSQL_PASSWORD: sharerpw
+volumes:
+- db_data_25RP20279:/var/lib/mysql
+- ./src/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+25RP20279_phpmyadmin:
+image: phpmyadmin/phpmyadmin
+container_name: 25RP20279_phpmyadmin
+environment:
+PMA_HOST: 25RP20279_db
+PMA_USER: root
+PMA_PASSWORD: rootpass
+ports:
+- "8081:80"
+depends_on:
+- 25RP20279_db
+
+
+volumes:
+db_data_25RP20279:
